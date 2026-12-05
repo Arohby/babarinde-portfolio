@@ -1,0 +1,29 @@
+# Babarinde Abdur-Roheem
+
+> Babarinde Abdur-Roheem is a designer in Ibadan, Nigeria, working in graphic design, logo and brand identity, motion design and UI/UX design. Clients include businesses, schools and startups.
+
+## Key pages
+- [Home](https://babarinde.vercel.app/): overview and featured work
+- [Projects](https://babarinde.vercel.app/projects): all design work, grouped by client
+- [Contact](https://babarinde.vercel.app/contact): get in touch
+- [Start a graphics project](https://babarinde.vercel.app/start/graphics)
+- [Start a logo project](https://babarinde.vercel.app/start/logo)
+- [Start a UI/UX project](https://babarinde.vercel.app/start/uiux)
+
+## UI/UX case studies
+- [Kwari E-Market](https://babarinde.vercel.app/uiux/kwari-e-market): web marketplace for Kantin Kwari's fabric and fashion trade
+- [34NG Scale-Up Admin](https://babarinde.vercel.app/uiux/34ng-scale-up): admin console for a merit-based cooperative
+- [BioSimLab](https://babarinde.vercel.app/uiux/biosimlab): virtual science laboratory for students
+- [TADA AFRICA](https://babarinde.vercel.app/uiux/tada-africa): mobile property app
+- [Astra](https://babarinde.vercel.app/uiux/astra): landing page for a financial control platform
+- [Cypress](https://babarinde.vercel.app/uiux/cypress): landing page for a collaboration platform
+- [QuantumB](https://babarinde.vercel.app/uiux/quantumb): landing page for an AI developer workspace
+- [Ztech](https://babarinde.vercel.app/uiux/ztech): landing page for a tech training academy
+- [Lynxtar](https://babarinde.vercel.app/uiux/lynxtar): landing page for a decentralized finance platform
+- [E-tutor](https://babarinde.vercel.app/uiux/etutor): practice redesign of an online course marketplace landing page
+
+## Services
+- Graphic design: flyers, social media posts, carousels, invitations, banners
+- Logo and brand identity: logos, colours, typography, stationery
+- Motion design: animated posts and motion graphics
+- UI/UX design: mobile apps, websites, web apps and dashboards, wireframes, prototypes, design systems, developer handoff
