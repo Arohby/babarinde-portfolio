@@ -118,3 +118,7 @@ dialog[open]{animation:dz .25s ease both}dialog[open]::backdrop{animation:fd .25
 .pv .sw i{display:block;width:52px;height:52px;border-radius:10px;border:2px solid var(--ink)}
 .pv .sw b{display:block;font:800 17px "Bricolage Grotesque",sans-serif}.pv .sw small{color:var(--mute);font-size:14px}
 @media (max-width:640px){.pv .pair{grid-template-columns:1fr}}
+
+.fnav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 18px;font-size:14px}.fnav a{text-decoration:none;border-bottom:1px solid currentColor}footer p{margin:0}
+.cs.rel ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}.cs.rel li{color:var(--mute);font-size:16px}.cs.rel a{color:var(--ink)}
+.note.fi{max-width:62ch;margin:0 0 22px}
