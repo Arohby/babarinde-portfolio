@@ -3,7 +3,7 @@ var $=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 $('img[data-k]').forEach(function(e){var s=document.getElementById(e.dataset.k);e.src=s.src;e.alt=s.alt;e.removeAttribute('loading')});
 var views=$('[data-view]');function setDisc(k){if(!document.querySelector('.disc[data-d="'+k+'"]'))k='graphics';$('.disc').forEach(function(x){x.hidden=x.dataset.d!==k});$('.dtab').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.d===k)});var cf=document.getElementById('cf');if(cf)cf.hidden=k!=='graphics';var sb=document.getElementById('spb');if(sb){sb.href=k==='logo'?'/start/logo':k==='graphics'?'/start/graphics':k==='uiux'?'/start/uiux':'/contact';sb.textContent=k==='logo'?'Start a logo project':k==='graphics'?'Start a graphics project':k==='uiux'?'Start a UI/UX project':'Start a project'}}
 $('.dtab').forEach(function(b){b.onclick=function(){go('/projects/'+b.dataset.d)}});
-var SITE='https://babarinde.vercel.app',BASE_DESC='Portfolio of Babarinde Abdur-Roheem, designer in Ibadan, Nigeria: graphics, logos, motion and UI/UX.',NAME='Babarinde Abdur-Roheem';
+var SITE='https://babarinde.vercel.app',BASE_DESC='Portfolio of Babarinde Abdur-Roheem, designer of graphics, logos, motion and UI/UX.',NAME='Babarinde Abdur-Roheem';
 var DN={graphics:'Graphics design',logo:'Logo design',motion:'Motion design',uiux:'UI/UX design'};
 function go(path){if(path!==location.pathname)history.pushState(null,'',path);route()}
 function setMeta(sel,attr,val){var e=document.querySelector(sel);if(e)e.setAttribute(attr,val)}
@@ -81,4 +81,43 @@ function cvGo(b){(dlp||Promise.resolve(dlc)).then(function(d){if(!d){cvFallback(
 cvb.forEach(function(b){b.hidden=false;b.onclick=function(){cvGo(b)}});
 if(cvd){var cx=document.getElementById('cvx');if(cx)cx.onclick=function(){cvd.close()};cvd.addEventListener('click',function(e){if(e.target===cvd)cvd.close()})}
 if(window.claude&&claude.use){dlp=claude.use('downloads').then(function(d){dlc=d||null;return dlc}).catch(function(){return null})}
+})();
+
+/* Pulstro event tracking: one delegated listener, nothing else on the page changes. */
+(function(){
+  function track(n,p){try{if(window.pulstro&&window.pulstro.track)window.pulstro.track(n,p||{})}catch(e){}}
+  var started={};
+  var NET={'linkedin.com':'linkedin','threads.com':'threads','instagram.com':'instagram','x.com':'x'};
+  function path(){return location.pathname}
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest)return;
+    var cv=t.closest('[data-cv]'); if(cv){track('cv_click',{page:path()});return}
+    var img=t.closest('img.g'); if(img){track('design_viewed',{item:(img.alt||'').slice(0,100),page:path()});return}
+    var chip=t.closest('.chip'); if(chip){track('client_filter',{client:chip.dataset.f||''});return}
+    var a=t.closest('a[href]'); if(!a)return;
+    var h=a.getAttribute('href')||'', form=a.closest('form.pf');
+    if(/^https:\/\/wa\.me/.test(h)){
+      if(form){if(form.checkValidity())track('brief_sent_whatsapp',{kind:form.dataset.kind})}
+      else track('whatsapp_click',{page:path()});
+      return}
+    if(/^mailto:/.test(h)){
+      if(form){if(form.checkValidity())track('brief_sent_email',{kind:form.dataset.kind})}
+      else track('email_click',{page:path()});
+      return}
+    var m=h.match(/^\/start(?:\/(\w+))?/); if(m){track('start_project_click',{kind:m[1]||'any',from:path()});return}
+    if(h==='/contact'){track('contact_click',{from:path()});return}
+    m=h.match(/^\/uiux\/([\w-]+)/); if(m){track('case_study_click',{study:m[1],from:path()});return}
+    m=h.match(/^\/projects\/(\w+)/); if(m){track('discipline_click',{discipline:m[1],from:path()});return}
+    try{var host=new URL(a.href).hostname.replace(/^www\./,'');if(NET[host])track('social_click',{network:NET[host],page:path()})}catch(x){}
+  },true);
+  /* a brief form was started (first typing, once per form) */
+  document.addEventListener('input',function(e){
+    var f=e.target&&e.target.closest&&e.target.closest('form.pf'); if(!f)return;
+    var k=f.dataset.kind; if(started[k])return; started[k]=1; track('brief_started',{kind:k});
+  },true);
+  /* visits that came from a tagged campaign link */
+  try{
+    var q=new URLSearchParams(location.search), c=q.get('utm_campaign');
+    if(c)track('campaign_landing',{campaign:c.slice(0,60),source:(q.get('utm_source')||'').slice(0,40),medium:(q.get('utm_medium')||'').slice(0,40),page:path()});
+  }catch(x){}
 })();
