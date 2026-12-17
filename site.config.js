@@ -15,7 +15,7 @@ const START = { logo: 'Logo', graphics: 'Graphics', uiux: 'UI/UX' };
 export function buildRoutes(cases) {
   const r = [];
   r.push({ path: '/', view: 'home', title: `${NAME} | Graphic and UI/UX Designer`,
-    description: 'Portfolio of Babarinde Abdur-Roheem, designer in Ibadan, Nigeria: graphics, logos, motion and UI/UX.', priority: '1.0' });
+    description: 'Portfolio of Babarinde Abdur-Roheem, designer of graphics, logos, motion and UI/UX.', priority: '1.0' });
   r.push({ path: '/projects', view: 'projects', disc: 'graphics', title: `Design Projects | ${NAME}`,
     description: 'Every design by Babarinde Abdur-Roheem, grouped by client: flyers, logos, motion graphics and UI/UX.', priority: '0.9' });
   for (const [k, [n, d]] of Object.entries(DISC)) {
